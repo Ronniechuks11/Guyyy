@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/**/*.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/meta",
+      "dest": "/api/meta.js"
+    },
+    {
+      "src": "/api/sites",
+      "dest": "/api/sites.js"
+    },
+    {
+      "src": "/blog(/.*)?",
+      "dest": "/api/blog.js?__p=/blog$1"
+    },
+    {
+      "src": "/([a-z0-9-]+)/?",
+      "dest": "/api/blog.js?__p=/$1/"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/public/$1"
+    }
+  ]
+}
